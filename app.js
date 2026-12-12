@@ -450,3 +450,19 @@ function getCookies() {
 }
 
 window.addEventListener("DOMContentLoaded", getCookies());
+
+// Botão para mostrar o leitor por instantes (para saltar anúncios do YouTube)
+(function () {
+    const btn = document.getElementById('toggle-player');
+    const hint = document.getElementById('player-hint');
+    if (!btn) return;
+    let shown = false;
+    btn.addEventListener('click', () => {
+        if (!player || typeof player.setSize !== 'function') return;
+        shown = !shown;
+        const w = Math.min(window.innerWidth - 32, 360);
+        if (shown) { player.setSize(w, Math.round(w * 9 / 16)); } else { player.setSize(0, 0); }
+        btn.textContent = shown ? 'Esconder leitor' : 'Mostrar leitor (saltar anúncio)';
+        hint.style.display = shown ? 'block' : 'none';
+    });
+})();

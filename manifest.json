@@ -1,5 +1,6 @@
 {
-    "name": "SongSeeker",
+    "name": "Hitster personalizado",
+    "short_name": "Hitster",
     "icons": [
      {
       "src": "icon-96x96.png",
